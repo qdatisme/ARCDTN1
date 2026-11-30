@@ -5,13 +5,14 @@ window.ANIMALS = [
     "name": "Mèo nhà",
     "latin": "Felis catus",
     "icon": "🐈",
-    "model": "assets/models/cat.glb?v=04",
+    "model": "assets/models/cat.glb?v=05",
     "thumb": "assets/thumbs/cat.jpg",
     "audio": "assets/audio/cat.wav",
     "intro": "Mèo nhà là động vật có vú, có thính giác nhạy, móng vuốt có thể thu lại và bộ ria giúp cảm nhận không gian.",
     "habitat": "Sống cùng con người trong nhà, sân vườn và khu dân cư.",
     "soundNote": "Bản ghi mèo kêu, không phải âm tổng hợp.",
-    "modelYaw": 35
+    "modelYaw": 0,
+    "modelSize": 1.6
   },
   {
     "id": 2,

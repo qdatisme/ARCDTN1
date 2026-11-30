@@ -122,8 +122,8 @@ try {
     const interaction = document.createElement('a-entity');
     interaction.id = 'animal-model-' + a.id;
     const model = document.createElement('a-entity');
-    model.dataset.animalId = String(a.id); model.setAttribute('rotation', '0 ' + (a.modelYaw || 35) + ' 0');
-    model.setAttribute('fit-animal', 'size: 1.0');
+    model.dataset.animalId = String(a.id); model.setAttribute('rotation', '0 ' + (a.modelYaw ?? 35) + ' 0');
+    model.setAttribute('fit-animal', 'size: ' + (a.modelSize || 1.0));
     model.dataset.modelSource = a.model;
     model.addEventListener('model-error', () => { failures.add(a.id); refreshModelState(); });
     model.addEventListener('animal-ready', () => { failures.delete(a.id); refreshModelState(); });
