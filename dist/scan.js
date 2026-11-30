@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 let activeId = null, cameraReady = false, audio = null, soundGeneration = 0;
-const TRACKING_HOLD_MS = 3000;
+const TRACKING_HOLD_MS = 5000;
 const known = new Set(), markers = new Map(), holders = new Map(), failures = new Set();
 const animalById = id => window.ANIMALS.find(a => a.id === id);
 function stopSound() {
@@ -115,7 +115,10 @@ try {
     marker.setAttribute('size', '0.1');
     marker.setAttribute('emitevents', 'true');
     marker.setAttribute('smooth', 'true');
-    marker.setAttribute('min-confidence', '0.75');
+    marker.setAttribute('min-confidence', a.id === 1 ? '0.6' : '0.75');
+    marker.setAttribute('smoothCount', a.id === 1 ? '10' : '5');
+    marker.setAttribute('smoothTolerance', a.id === 1 ? '0.02' : '0.01');
+    marker.setAttribute('smoothThreshold', a.id === 1 ? '3' : '2');
     const holder = document.createElement('a-entity');
     holder.id = 'animal-anchor-' + a.id;
     // Tracking owns the outer anchor; gestures own this independent child.
